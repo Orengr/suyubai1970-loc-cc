@@ -1,107 +1,368 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MECH · MechGlass 导航</title>
-<meta name="description" content="MechGlass 官方导航：下载、加群、皮肤商店、社区、插件与更新日志。">
-<link rel="icon" href="logo.png">
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MECH · MechGlass 导航</title><link rel="icon" href="logo.png">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--ink:#eaf2ff;--mut:#9db4d8;--acc:#5eb1ff;--acc2:#a06bff;--gold:#ffd27a}
-html,body{min-height:100%}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#04081a;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(1100px 700px at 85% -10%,#1b3a8f 0%,transparent 60%),radial-gradient(900px 650px at -10% 25%,#123a7a 0%,transparent 55%),radial-gradient(800px 600px at 60% 115%,#3a1e7d 0%,transparent 60%),linear-gradient(180deg,#050a22,#04081a 55%,#060b26)}
-.aurora{position:fixed;inset:-30%;z-index:-1;opacity:.55;filter:blur(70px);background:conic-gradient(from 200deg at 60% 40%,transparent 0deg,rgba(64,140,255,.35) 60deg,transparent 130deg,rgba(150,90,255,.30) 200deg,transparent 270deg,rgba(40,200,255,.25) 330deg,transparent 360deg);animation:spin 36s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.stars{position:fixed;inset:0;z-index:-1;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff9,transparent),radial-gradient(1px 1px at 78% 14%,#fff8,transparent),radial-gradient(1.5px 1.5px at 88% 58%,#cfe6ffaa,transparent),radial-gradient(1px 1px at 30% 72%,#fff7,transparent),radial-gradient(1px 1px at 55% 38%,#fff6,transparent),radial-gradient(1.5px 1.5px at 66% 84%,#ffe9bb99,transparent)}
-.wrap{max-width:760px;margin:0 auto;padding:56px 20px 64px}
-.hero{text-align:center;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.logo{width:min(300px,72vw);filter:drop-shadow(0 0 34px rgba(94,177,255,.55)) drop-shadow(0 10px 30px rgba(0,0,0,.5));animation:float 5.5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-h1{font-size:clamp(30px,7vw,44px);letter-spacing:.14em;font-weight:800;margin-top:6px;background:linear-gradient(92deg,#fff,#9fd0ff 55%,#c9a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mut);margin-top:10px;font-size:15px;letter-spacing:.06em}
-.ver{display:inline-flex;gap:8px;align-items:center;margin-top:18px;padding:7px 16px;border-radius:999px;background:rgba(94,177,255,.12);border:1px solid rgba(140,190,255,.35);font-size:13px;color:#cfe6ff;backdrop-filter:blur(8px)}
-.ver b{color:var(--gold)}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:15px 30px;border-radius:16px;font-size:16px;font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .25s}
-.btn:active{transform:scale(.97)}
-.btn-main{color:#04122e;background:linear-gradient(92deg,#7cc4ff,#5eb1ff 45%,#a06bff);box-shadow:0 12px 34px rgba(80,150,255,.45)}
-.btn-main:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(80,150,255,.6)}
-.btn-ghost{color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(160,200,255,.35);backdrop-filter:blur(10px)}
-.btn-ghost:hover{transform:translateY(-3px);background:rgba(255,255,255,.11)}
-.sec{margin-top:46px;animation:rise .9s .15s cubic-bezier(.2,.8,.2,1) both}
-.sec-t{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.34em;color:var(--mut);margin-bottom:16px}
-.sec-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(140,190,255,.45),transparent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px}
-.card{position:relative;display:block;padding:22px 18px 18px;border-radius:20px;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(160,200,255,.22);backdrop-filter:blur(14px);overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
-.card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s}
-.card:hover{transform:translateY(-5px);border-color:rgba(160,205,255,.55);box-shadow:0 20px 44px rgba(20,70,180,.45)}
-.card:hover::before{transform:translateX(120%)}
-.card:active{transform:scale(.98)}
-.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;background:linear-gradient(145deg,rgba(94,177,255,.35),rgba(160,107,255,.30));border:1px solid rgba(170,210,255,.4)}
-.ico svg{width:24px;height:24px;stroke:#eaf4ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.card h3{font-size:16.5px;font-weight:700;letter-spacing:.03em}
-.card p{margin-top:6px;font-size:12.5px;line-height:1.55;color:var(--mut)}
-.arrow{position:absolute;top:18px;right:16px;color:#7fa8dd;font-size:15px;transition:transform .3s,color .3s}
-.card:hover .arrow{transform:translate(3px,-3px);color:#fff}
-.log{border-radius:20px;padding:22px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(160,200,255,.22);backdrop-filter:blur(14px)}
-.log h3{font-size:16.5px}.log h3 b{color:var(--gold)}
-.log ul{margin:12px 0 0 18px;color:var(--mut);font-size:13.5px;line-height:1.9}
-.foot{margin-top:54px;text-align:center;color:#5f76a3;font-size:12.5px;letter-spacing:.12em;line-height:2}
-@media(max-width:520px){.wrap{padding:40px 16px 52px}.grid{grid-template-columns:1fr 1fr;gap:11px}.card{padding:18px 14px 15px}.btn{padding:14px 24px}}
-</style>
-</head>
-<body>
-<div class="bg"></div><div class="aurora"></div><div class="stars"></div>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#3d4a6b;--soft:#7a86a8;--pink:#ff8fb5;--pink2:#ffd6e7;--blue:#6db9f2;--blue2:#d9efff;--cream:#fffaf3;--card:#fff}
+html{scroll-behavior:smooth}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);background:linear-gradient(180deg,#dff2ff 0,#fff5f8 420px,var(--cream) 900px);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+/* sakura */
+.petal{position:fixed;top:-30px;z-index:1;pointer-events:none;border-radius:80% 0 80% 0;background:linear-gradient(135deg,#ffd0e2,#ff9ec4);opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(60px) rotate(560deg)}}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1040px,calc(100% - 28px));display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border:2px solid #fff;border-radius:999px;padding:8px 10px 8px 16px;box-shadow:0 10px 30px rgba(109,185,242,.25)}
+nav .brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.12em}
+nav .brand img{width:34px;height:34px;object-fit:contain}
+nav .brand small{color:var(--pink);letter-spacing:.3em;font-size:10px;display:block}
+.nav-links{margin-left:auto;display:flex;gap:4px}
+.nav-links a{padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.nav-links a:hover{background:var(--pink2)}
+.nav-cta{background:linear-gradient(135deg,var(--pink),#ff6fa5);color:#fff!important;box-shadow:0 6px 16px rgba(255,111,165,.4)}
+.hero{padding:128px 0 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;position:relative}
+.vert{position:absolute;writing-mode:vertical-rl;letter-spacing:.55em;color:#9db8d8;font-size:13px;font-weight:700}
+.vert.l{left:-40px;top:150px}.vert.r{right:-40px;top:170px;color:#f0a8c4}
+.hero-tag{display:inline-flex;gap:8px;align-items:center;background:#fff;border:2px dashed var(--pink);color:#e56b9c;border-radius:999px;padding:7px 16px;font-weight:800;font-size:13px;transform:rotate(-2deg)}
+h1{font-size:clamp(52px,9vw,96px);line-height:1.02;font-weight:900;letter-spacing:.01em;margin:20px 0 6px}
+h1 .b{color:var(--blue);text-shadow:3px 3px 0 #fff,6px 6px 0 var(--blue2)}
+h1 .p{color:var(--pink);text-shadow:3px 3px 0 #fff,6px 6px 0 var(--pink2)}
+.jp{letter-spacing:.6em;color:var(--soft);font-weight:700;font-size:13px;margin-bottom:18px}
+.hero-sub{font-size:16.5px;line-height:1.9;color:#5b6a8f;max-width:520px}
+.hero-sub b{color:#e56b9c}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 30px}
+.btn{padding:15px 30px;border-radius:999px;font-weight:900;font-size:16px;transition:.25s}
+.btn-main{background:linear-gradient(135deg,#ff9ec4,#ff6fa5);color:#fff;box-shadow:0 12px 26px rgba(255,111,165,.45);border:3px solid #fff}
+.btn-main:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn-ghost{background:#fff;color:var(--blue);border:3px solid var(--blue2)}
+.btn-ghost:hover{transform:translateY(-3px) rotate(1deg)}
+.meta-row{display:flex;gap:12px;flex-wrap:wrap}
+.meta{background:rgba(255,255,255,.9);border-radius:18px;padding:12px 18px;box-shadow:0 8px 20px rgba(109,185,242,.18)}
+.meta b{display:block;font-size:19px}.meta span{font-size:12px;color:var(--soft)}
+.hero-art{position:relative}
+.frame{background:#fff;padding:12px 12px 46px;border-radius:26px;box-shadow:0 24px 50px rgba(80,130,190,.3);transform:rotate(2.5deg);position:relative}
+.frame img{width:100%;display:block;border-radius:18px;aspect-ratio:4/4.4;object-fit:cover;object-position:top}
+.frame figcaption{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-weight:800;color:#93a5c9;letter-spacing:.25em;font-size:13px}
+.tape{position:absolute;width:110px;height:30px;background:rgba(255,182,213,.75);top:-14px;left:50%;transform:translateX(-50%) rotate(-4deg);border-radius:3px;z-index:3}
+.sticker{position:absolute;z-index:4;background:#fff;border-radius:999px;padding:9px 18px;font-weight:900;box-shadow:0 10px 24px rgba(0,0,0,.14);animation:bob 3s ease-in-out infinite}
+.sticker.s1{top:26px;left:-16px;color:#e56b9c;transform:rotate(-8deg)}
+.sticker.s2{bottom:70px;right:-12px;color:#4a9fe0;transform:rotate(6deg);animation-delay:1.2s}
+@keyframes bob{50%{margin-top:-9px}}
+.marquee{background:linear-gradient(90deg,#ffb6d5,#a8d8ff);transform:rotate(-1.2deg) scale(1.03);padding:13px 0;overflow:hidden;margin:44px 0 10px;box-shadow:0 10px 24px rgba(255,158,196,.35)}
+.mq-track{display:flex;white-space:nowrap;font-weight:900;color:#fff;font-size:17px;letter-spacing:.15em;animation:mq 26s linear infinite;width:max-content}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:66px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-no{background:var(--pink);color:#fff;font-weight:900;border-radius:12px;padding:4px 12px;transform:rotate(-4deg)}
+h2{font-size:34px;font-weight:900}
+.sec-jp{color:#b7c6e4;letter-spacing:.4em;font-size:12px;font-weight:700}
+.sec-desc{color:var(--soft);margin-bottom:28px}
+.card{background:var(--card);border-radius:26px;box-shadow:0 14px 34px rgba(109,155,220,.16);border:2px solid #fff}
+.about{display:grid;grid-template-columns:300px 1fr;gap:26px}
+.about-card{padding:30px;text-align:center;background:linear-gradient(160deg,#fff,#ffeef6)}
+.about-card img{width:130px;height:130px;object-fit:contain}
+.about-card h3{letter-spacing:.18em;margin:10px 0 6px}
+.about-card p{color:var(--soft);font-size:13.5px}
+.about-txt{padding:32px;line-height:2;font-size:15.5px}
+.todo{margin:18px 0;border:2px dashed #ffc2da;background:#fff7fa;border-radius:16px;padding:14px 18px;color:#c77ba0;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tag{background:var(--blue2);color:#3d7fc4;border-radius:999px;padding:7px 15px;font-weight:700;font-size:13px}
+.tag:nth-child(even){background:var(--pink2);color:#d95d93}
+.tag.todo-tag{background:#fff;border:2px dashed #ffc2da;color:#c77ba0}
+.works{display:grid;grid-template-columns:1.25fr .75fr;gap:26px}
+.work{overflow:hidden;display:block;transition:.3s}
+.work:hover{transform:translateY(-6px) rotate(-.5deg)}
+.cover{position:relative}
+.cover img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.cover.tall img{aspect-ratio:16/11}
+.badge{position:absolute;top:16px;left:16px;background:linear-gradient(135deg,#ff9ec4,#ff6fa5);color:#fff;font-weight:900;padding:7px 16px;border-radius:999px;transform:rotate(-4deg);box-shadow:0 8px 18px rgba(255,111,165,.45);z-index:2}
+.work-body{padding:24px 26px 26px}
+.work-body h3{font-size:24px;margin-bottom:8px}
+.work-body p{color:#5b6a8f;line-height:1.85;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:#f2f8ff;color:#4a86c2;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700}
+.work-side{display:grid;gap:26px}
+.placeholder{border:3px dashed #cfe4fb;background:rgba(255,255,255,.65);border-radius:26px;display:grid;place-items:center;text-align:center;padding:30px;color:#93a5c9}
+.placeholder .plus{font-size:42px;color:var(--pink);font-weight:900}
+.posts{display:grid;gap:14px}
+.post{display:flex;gap:20px;align-items:center;padding:20px 26px;transition:.25s}
+.post:hover{transform:translateX(8px)}
+.post time{background:var(--blue2);color:#3d7fc4;font-weight:900;border-radius:14px;padding:9px 14px;font-size:13px;white-space:nowrap}
+.post:nth-child(even) time{background:var(--pink2);color:#d95d93}
+.post h3{font-size:17px;margin-bottom:3px}.post p{color:var(--soft);font-size:13.5px}
+.post .arr{margin-left:auto;color:var(--pink);font-size:22px;font-weight:900}
+.post.dim{opacity:.65;border:2px dashed #e3d5ee;box-shadow:none}
+.log{margin-top:30px;padding:30px 34px;background:linear-gradient(150deg,#fff,#f0f8ff)}
+.log h3{font-size:20px;margin-bottom:16px}.log h3 b{color:#e56b9c}
+.log li{margin:10px 0 10px 20px;line-height:1.8;color:#5b6a8f}
+.contact{text-align:center;padding-bottom:30px}
+.contact .big{font-size:clamp(42px,8vw,72px);font-weight:900;margin:14px 0}
+.contact .big span{color:var(--pink)}
+.contact>p{color:var(--soft);margin-bottom:34px}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
+.social{display:flex;gap:16px;align-items:center;padding:24px;transition:.25s}
+.social:hover{transform:translateY(-6px) rotate(-1deg)}
+.social svg{width:40px;height:40px;fill:none;stroke:var(--pink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.social:nth-child(2) svg{stroke:var(--blue)}.social:nth-child(3) svg{stroke:#b18fe8}
+.social b{display:block;font-size:17px}.social span{color:var(--soft);font-size:13px}
+footer{display:flex;justify-content:space-between;padding:34px 0 44px;color:#a7b6d4;font-size:13.5px;font-weight:700}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr;padding-top:112px}
+ .vert{display:none}.about,.works,.socials{grid-template-columns:1fr}
+ .nav-links a{padding:8px 9px;font-size:13px}
+ .post{gap:13px;padding:17px 18px}
+}
+
+/* ===== manga layer 漫画线条层 ===== */
+:root{--inkline:#44507a}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background-image:radial-gradient(rgba(109,185,242,.20) 1.3px,transparent 1.4px),radial-gradient(rgba(255,143,181,.18) 1.3px,transparent 1.4px);
+ background-size:22px 22px,22px 22px;background-position:0 0,11px 11px;
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 340px);mask-image:linear-gradient(180deg,transparent,#000 340px)}
+/* 集中线 behind hero art */
+.hero-art::before{content:"";position:absolute;inset:-70px -50px;z-index:0;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,158,196,.30) 0deg 1.1deg,transparent 1.1deg 5deg);
+ -webkit-mask-image:radial-gradient(circle,#000 0 34%,transparent 68%);mask-image:radial-gradient(circle,#000 0 34%,transparent 68%);
+ animation:spinSlow 90s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.hero-art .frame{z-index:2}
+/* 速度线 behind title */
+.hero>div:nth-child(3){position:relative}
+.hero>div:nth-child(3)::before{content:"";position:absolute;left:-30px;right:6%;top:64px;height:190px;z-index:-1;opacity:.55;
+ background:repeating-linear-gradient(178deg,transparent 0 15px,rgba(109,185,242,.45) 15px 17px,transparent 17px 34px,rgba(255,158,196,.4) 34px 36px);
+ -webkit-mask-image:linear-gradient(90deg,#000,transparent 92%);mask-image:linear-gradient(90deg,#000,transparent 92%)}
+h1{position:relative}
+h1::after{content:"ドキドキ";position:absolute;right:2%;top:-6px;font-size:21px;letter-spacing:.14em;color:#fff;
+ -webkit-text-stroke:1.6px #ff6fa5;paint-order:stroke fill;transform:rotate(9deg);text-shadow:2.5px 2.5px 0 #ffd6e7;font-weight:900}
+/* 手绘描边 buttons */
+.btn{border:2.6px solid var(--inkline)!important;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:4px 4px 0 var(--inkline)}
+.btn-main{box-shadow:4px 4px 0 #d94f86}
+.btn:hover{box-shadow:6px 6px 0 var(--inkline)}
+.btn-main:hover{box-shadow:6px 6px 0 #d94f86}
+.hero-tag{border:2.4px solid var(--inkline);box-shadow:3px 3px 0 #ffd6e7;border-radius:225px 14px 255px 14px/14px 255px 14px 225px}
+/* 分镜框 cards: ink border + hard offset shadow */
+.card{border:2.6px solid var(--inkline);box-shadow:7px 7px 0 rgba(168,216,255,.75);border-radius:22px 26px 20px 28px/28px 20px 26px 22px;position:relative}
+.about-txt{box-shadow:7px 7px 0 rgba(255,182,213,.8)}
+.work{box-shadow:7px 7px 0 rgba(255,182,213,.8)}
+.work-side .work{box-shadow:7px 7px 0 rgba(168,216,255,.75)}
+.post{box-shadow:5px 5px 0 rgba(168,216,255,.7)}
+.post:nth-child(even){box-shadow:5px 5px 0 rgba(255,182,213,.75)}
+.post.dim{box-shadow:none;border:2.6px dashed #c9b8e8}
+.social{box-shadow:6px 6px 0 rgba(255,182,213,.75)}
+.social:nth-child(2){box-shadow:6px 6px 0 rgba(168,216,255,.75)}
+.social:nth-child(3){box-shadow:6px 6px 0 rgba(205,185,245,.8)}
+.meta{border:2.4px solid var(--inkline);box-shadow:4px 4px 0 rgba(168,216,255,.8);border-radius:16px 20px 14px 22px/22px 14px 20px 16px}
+.meta:nth-child(2){box-shadow:4px 4px 0 rgba(255,182,213,.85)}
+/* 分镜角标 corner ticks on covers */
+.cover::before,.cover::after{content:"";position:absolute;width:26px;height:26px;z-index:3;pointer-events:none}
+.cover::before{top:10px;right:10px;border-top:4px solid #fff;border-right:4px solid #fff;filter:drop-shadow(1.5px 1.5px 0 rgba(68,80,122,.55))}
+.cover::after{bottom:10px;left:10px;border-bottom:4px solid #fff;border-left:4px solid #fff;filter:drop-shadow(1.5px 1.5px 0 rgba(68,80,122,.55))}
+.cover img{border-bottom:2.6px solid var(--inkline)}
+.badge{border:2.4px solid var(--inkline);box-shadow:3px 3px 0 var(--inkline)}
+/* hero frame as manga panel */
+.frame{border:3px solid var(--inkline);box-shadow:10px 10px 0 rgba(255,182,213,.85),0 24px 50px rgba(80,130,190,.25);border-radius:14px 18px 12px 20px/20px 12px 18px 14px}
+.frame img{border:2.4px solid var(--inkline);border-radius:8px}
+.sticker{border:2.4px solid var(--inkline);box-shadow:3.5px 3.5px 0 var(--inkline)}
+/* 对话气泡 speech bubble */
+.bubble{position:absolute;z-index:5;background:#fff;border:2.8px solid var(--inkline);border-radius:48% 52% 50% 50%/58% 60% 40% 42%;
+ padding:16px 22px;font-weight:900;color:#e56b9c;font-size:16px;letter-spacing:.06em;box-shadow:4px 4px 0 rgba(168,216,255,.85);
+ transform:rotate(-6deg);animation:bob 3.4s ease-in-out infinite}
+.bubble::after{content:"";position:absolute;left:34px;bottom:-17px;width:22px;height:22px;background:#fff;
+ border-right:2.8px solid var(--inkline);border-bottom:2.8px solid var(--inkline);transform:rotate(52deg) skew(18deg);border-bottom-right-radius:6px}
+.bubble small{display:block;color:var(--soft);font-size:11.5px;letter-spacing:.28em;margin-top:2px}
+.bubble.b-hero{top:-34px;right:6px}
+.bubble.b-contact{position:relative;display:inline-block;margin:0 auto 26px;transform:rotate(-3deg)}
+.bubble.b-contact::after{left:50%;margin-left:-11px}
+/* 拟声字 onomatopoeia decorations */
+.sfx{position:absolute;z-index:3;font-weight:900;pointer-events:none;color:#fff;paint-order:stroke fill;letter-spacing:.08em}
+.sfx.kirari{right:-8px;bottom:118px;font-size:30px;-webkit-text-stroke:2px #4a9fe0;text-shadow:3px 3px 0 #d9efff;transform:rotate(-11deg)}
+.sfx.waku{left:-14px;top:44%;font-size:24px;-webkit-text-stroke:1.8px #ff6fa5;text-shadow:3px 3px 0 #ffd6e7;transform:rotate(8deg)}
+.sfx.pika{right:4%;top:-30px;font-size:20px;-webkit-text-stroke:1.6px #b18fe8;text-shadow:2.5px 2.5px 0 #eadffb;transform:rotate(12deg)}
+/* section heads: speed-line underline + ink number */
+.sec-no{border:2.4px solid var(--inkline);box-shadow:3px 3px 0 var(--inkline);border-radius:10px 14px 9px 15px/15px 9px 14px 10px}
+.sec-head{position:relative;padding-bottom:14px}
+.sec-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;
+ background:repeating-linear-gradient(90deg,var(--inkline) 0 26px,transparent 26px 34px,#ffb6d5 34px 52px,transparent 52px 60px,#a8d8ff 60px 78px,transparent 78px 88px);
+ border-radius:99px;opacity:.85}
+h2{text-shadow:2.5px 2.5px 0 #ffd6e7}
+/* 日系线条分隔 between sections */
+section{position:relative}
+section+section::before{content:"✿　・　✿　・　✿";position:absolute;top:16px;left:50%;transform:translateX(-50%);
+ color:#f0a8c4;letter-spacing:.5em;font-size:13px;font-weight:900;white-space:nowrap}
+/* marquee ink edges */
+.marquee{border-top:3px solid var(--inkline);border-bottom:3px solid var(--inkline)}
+/* tags/chips ink outline */
+.tag,.chip{border:2px solid var(--inkline);box-shadow:2.5px 2.5px 0 rgba(68,80,122,.28)}
+.tag.todo-tag{border:2px dashed #f0a8c4;box-shadow:none}
+.post time{border:2.2px solid var(--inkline);box-shadow:3px 3px 0 rgba(68,80,122,.3);transform:rotate(-2.5deg)}
+.post:nth-child(even) time{transform:rotate(2deg)}
+/* placeholder crosshatch 网点/斜线 */
+.placeholder{border:3px dashed var(--inkline);border-radius:22px 26px 20px 28px/28px 20px 26px 22px;
+ background:repeating-linear-gradient(45deg,rgba(168,216,255,.20) 0 2px,transparent 2px 13px),repeating-linear-gradient(-45deg,rgba(255,182,213,.20) 0 2px,transparent 2px 13px),rgba(255,255,255,.8)}
+/* log notebook lines */
+.log{background:repeating-linear-gradient(180deg,#fff 0 37px,#e4f0ff 37px 38.5px)}
+.log li::marker{color:#ff6fa5;font-weight:900}
+/* about card halftone corner */
+.about-card{overflow:hidden}
+.about-card::after{content:"";position:absolute;right:-26px;bottom:-26px;width:130px;height:130px;border-radius:50%;
+ background-image:radial-gradient(rgba(255,111,165,.5) 2px,transparent 2.2px);background-size:11px 11px;opacity:.55}
+.todo{border:2.4px dashed #f0a8c4;border-radius:14px 18px 12px 20px/20px 12px 18px 14px}
+/* footer manga divider */
+footer{border-top:3px solid var(--inkline);position:relative;margin-top:34px}
+footer::before{content:"おわり ✿";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--cream);padding:0 14px;color:#e56b9c;font-weight:900;letter-spacing:.3em;font-size:12.5px}
+nav{border:2.6px solid var(--inkline);box-shadow:5px 5px 0 rgba(168,216,255,.8)}
+.nav-cta{border:2.2px solid var(--inkline)}
+@media(max-width:820px){
+ .bubble.b-hero{top:-26px;right:0;font-size:14px;padding:13px 18px}
+ .sfx.kirari{right:2px;font-size:24px}.sfx.waku{display:none}
+ h1::after{font-size:16px;right:0}
+ .hero-art::before{inset:-44px -26px}
+}
+
+/* ===== fill hero blanks 填首屏空白 ===== */
+.hero-copy{position:relative}
+.hero-copy h1,.hero-copy .jp,.hero-copy .hero-sub{position:relative;z-index:2}
+.hero-deco{position:absolute;right:0;top:44px;width:168px;height:196px;z-index:1;pointer-events:none}
+.hero-deco .ring{position:absolute;right:14px;top:8px;width:128px;height:128px;border-radius:50%;padding:6px;background:repeating-conic-gradient(#ffb6d5 0 12deg,#fff 12deg 24deg,#a8d8ff 24deg 36deg,#fff 36deg 48deg);border:2.6px solid var(--inkline);box-shadow:5px 5px 0 rgba(255,182,213,.85);transform:rotate(5deg)}
+.hero-deco .ring img{width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:50%;border:2.4px solid var(--inkline);display:block}
+.hero-deco .vert-jp{position:absolute;right:-2px;top:2px;writing-mode:vertical-rl;letter-spacing:.42em;font-size:12px;font-weight:900;color:#e56b9c;background:rgba(255,255,255,.88);border:2.2px solid var(--inkline);border-radius:99px;padding:12px 5px;box-shadow:3px 3px 0 rgba(168,216,255,.85)}
+.hero-deco .new-badge{position:absolute;left:0;top:118px;background:linear-gradient(135deg,#ff9ec4,#ff6fa5);color:#fff;font-weight:900;font-size:13px;letter-spacing:.08em;padding:7px 13px;border:2.4px solid var(--inkline);border-radius:225px 12px 255px 12px/12px 255px 12px 225px;box-shadow:3.5px 3.5px 0 var(--inkline);transform:rotate(-9deg);animation:bob 3s ease-in-out infinite}
+.hero-deco .spark{position:absolute;font-weight:900;color:#fff;-webkit-text-stroke:1.7px #4a9fe0;text-shadow:2.5px 2.5px 0 #d9efff;paint-order:stroke fill}
+.hero-deco .spark.sp1{left:16px;top:22px;font-size:25px;transform:rotate(-14deg)}
+.hero-deco .spark.sp2{right:96px;bottom:8px;font-size:19px;-webkit-text-stroke-color:#ff6fa5;text-shadow:2.5px 2.5px 0 #ffd6e7;transform:rotate(10deg)}
+.hero-deco .mini-bubble{position:absolute;right:8px;bottom:-4px;background:#fff;border:2.4px solid var(--inkline);border-radius:48% 52% 50% 50%/60% 62% 38% 40%;padding:7px 13px;font-size:12.5px;font-weight:900;color:#4a9fe0;box-shadow:3px 3px 0 rgba(255,182,213,.85);transform:rotate(4deg)}
+.meta-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.meta{min-width:0}
+.meta.deco-card{background:linear-gradient(135deg,#ffeef6,#e8f5ff);position:relative;overflow:hidden}
+.meta.deco-card::after{content:"✿";position:absolute;right:10px;top:2px;font-size:30px;color:rgba(255,111,165,.35);font-weight:900;transform:rotate(16deg)}
+.meta:nth-child(3){box-shadow:4px 4px 0 rgba(255,182,213,.85)}
+.meta:nth-child(4){box-shadow:4px 4px 0 rgba(168,216,255,.85)}
+@media(max-width:820px){
+ .hero-deco{width:148px;height:182px;top:40px;right:-2px}
+ .hero-deco .ring{width:112px;height:112px;right:16px}
+ .hero-deco .new-badge{top:104px;left:2px;font-size:12px;padding:6px 11px}
+ .hero-sub{max-width:100%}
+ .meta{padding:11px 14px}.meta b{font-size:17px;white-space:nowrap}
+}
+@media(max-width:380px){.hero-deco{transform:scale(.88);transform-origin:top right}.meta b{font-size:15.5px}}
+
+/* fill fix: deco 不压文字 */
+h1::after{display:none}
+.hero-deco .spark.sp1{left:-4px;top:58px}
+@media(max-width:820px){
+ .hero-deco{width:138px;height:152px;top:34px}
+ .hero-deco .ring{width:96px;height:96px;right:18px;top:4px}
+ .hero-deco .new-badge{top:88px;left:0}
+ .hero-deco .mini-bubble{bottom:0;right:2px;padding:5px 10px;font-size:11.5px}
+ .hero-deco .spark.sp1{display:none}
+ .hero-deco .spark.sp2{right:104px;bottom:22px;font-size:16px}
+ .jp{max-width:58%}
+}
+
+@media(max-width:820px){.jp{letter-spacing:.32em;white-space:nowrap;max-width:none}.hero-deco .spark.sp2{display:none}}
+</style></head><body>
+<nav><a class="brand" href="#"><img src="logo.png" alt="MECH"><span>MECH<small>STUDIO</small></span></a>
+<div class="nav-links"><a href="#about">关于</a><a href="#works">作品</a><a href="#posts">动态</a><a class="nav-cta" href="https://qun.qq.com/universal-share/share?ac=1&authKey=Er9W%2BFKuOwYBYXjw8DCEotb1C0HdX9yZP1xAJ8IwWH29c75mqq6TbIJyw3C%2F3SKY&busi_data=eyJncm91cENvZGUiOiI4MTU4MzUzNTYiLCJ0b2tlbiI6IlFHNEVQOFJxUVZ6MXNYd0xUQU9ycjBPVUg1K3NEOVVZTnoxdWtyYU50M3BaU2FFMitjdlJaeFM5aGliOUZJRVEiLCJ1aW4iOiIyMDU1ODE4OTAzIn0%3D&data=Dxzc8QRT-UZ6sFPgMJrF7FBKasEwEEjooMf_a29xTWp-Kopxi9uLLSCy0V9a74lR0ZLQBAhVVYvcLXYZM_uLrQ&svctype=4&tempid=h5_group_info">加群下载</a></div></nav>
+
 <main class="wrap">
-  <header class="hero">
-    <img class="logo" src="logo.png" alt="MECH STUDIO">
-    <h1>MECHGLASS</h1>
-    <p class="sub">游戏魔盒 · 皮肤商店 · 社区 · 插件</p>
-    <div class="ver">当前正式版 <b>1.7</b> · 支持游戏魔盒 0802 / 0902</div>
-    <div class="cta">
-      <a class="btn btn-main" href="https://qun.qq.com/universal-share/share?ac=1&authKey=Er9W%2BFKuOwYBYXjw8DCEotb1C0HdX9yZP1xAJ8IwWH29c75mqq6TbIJyw3C%2F3SKY&busi_data=eyJncm91cENvZGUiOiI4MTU4MzUzNTYiLCJ0b2tlbiI6IlFHNEVQOFJxUVZ6MXNYd0xUQU9ycjBPVUg1K3NEOVVZTnoxdWtyYU50M3BaU2FFMitjdlJaeFM5aGliOUZJRVEiLCJ1aW4iOiIyMDU1ODE4OTAzIn0%3D&data=Dxzc8QRT-UZ6sFPgMJrF7FBKasEwEEjooMf_a29xTWp-Kopxi9uLLSCy0V9a74lR0ZLQBAhVVYvcLXYZM_uLrQ&svctype=4&tempid=h5_group_info">加群下载 1.7</a>
-      <a class="btn btn-ghost" href="#features">看看功能</a>
-    </div>
-  </header>
-
-  <section class="sec" id="features">
-    <div class="sec-t">功能入口</div>
-    <div class="grid">
-      <a class="card" href="https://qun.qq.com/universal-share/share?ac=1&authKey=Er9W%2BFKuOwYBYXjw8DCEotb1C0HdX9yZP1xAJ8IwWH29c75mqq6TbIJyw3C%2F3SKY&busi_data=eyJncm91cENvZGUiOiI4MTU4MzUzNTYiLCJ0b2tlbiI6IlFHNEVQOFJxUVZ6MXNYd0xUQU9ycjBPVUg1K3NEOVVZTnoxdWtyYU50M3BaU2FFMitjdlJaeFM5aGliOUZJRVEiLCJ1aW4iOiIyMDU1ODE4OTAzIn0%3D&data=Dxzc8QRT-UZ6sFPgMJrF7FBKasEwEEjooMf_a29xTWp-Kopxi9uLLSCy0V9a74lR0ZLQBAhVVYvcLXYZM_uLrQ&svctype=4&tempid=h5_group_info"><span class="arrow">↗</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg></div><h3>下载 MechGlass</h3><p>正式版 1.7，群内下载，覆盖安装保留数据</p></a>
-      <a class="card" href="https://qun.qq.com/universal-share/share?ac=1&authKey=Er9W%2BFKuOwYBYXjw8DCEotb1C0HdX9yZP1xAJ8IwWH29c75mqq6TbIJyw3C%2F3SKY&busi_data=eyJncm91cENvZGUiOiI4MTU4MzUzNTYiLCJ0b2tlbiI6IlFHNEVQOFJxUVZ6MXNYd0xUQU9ycjBPVUg1K3NEOVVZTnoxdWtyYU50M3BaU2FFMitjdlJaeFM5aGliOUZJRVEiLCJ1aW4iOiIyMDU1ODE4OTAzIn0%3D&data=Dxzc8QRT-UZ6sFPgMJrF7FBKasEwEEjooMf_a29xTWp-Kopxi9uLLSCy0V9a74lR0ZLQBAhVVYvcLXYZM_uLrQ&svctype=4&tempid=h5_group_info"><span class="arrow">↗</span><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.7-3 2.8-4.5 5.5-4.5S13.8 16 14.5 19M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 14.7c1.5.6 2.4 1.9 2.8 4.3"/></svg></div><h3>加入 QQ 群</h3><p>下载、答疑、新皮肤和版本更新都在群里</p></a>
-      <a class="card" href="#features"><span class="arrow">↗</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.2 11a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 7Z"/><path d="M8.5 10V6a3.5 3.5 0 0 1 7 0v4"/></svg></div><h3>皮肤商店</h3><p>App 内商店，商家皮肤、兑换码、背包管理</p></a>
-      <a class="card" href="#features"><span class="arrow">↗</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></svg></div><h3>社区</h3><p>App 内社区，皮肤秀、组队、活动与徽章</p></a>
-      <a class="card" href="#features"><span class="arrow">↗</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 4v4M15 4v4M6 8h12v3a6 6 0 0 1-12 0V8ZM12 17v3"/></svg></div><h3>插件商店</h3><p>锁帧、连点器、准心助手、倾斜卡片</p></a>
-      <a class="card" href="#log"><span class="arrow">↗</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>更新日志</h3><p>1.7 更新了什么，一眼看清</p></a>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-t">作者主页</div>
-    <div class="grid">
-      <a class="card" href="https://www.coolapk.com/u/41065980"><span class="arrow">↗</span><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 17.8h3"/></svg></div><h3>酷安主页</h3><p>作者酷安动态与发布</p></a>
-      <a class="card" href="https://v.douyin.com/ULBQCpCdblc/"><span class="arrow">↗</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18.5a3.5 3.5 0 1 1-3.5-3.5c.4 0 .8.07 1.1.2M9 18.5V5l10-2v11.5a3.5 3.5 0 1 1-3.5-3.5c.4 0 .8.07 1.1.2"/></svg></div><h3>抖音主页</h3><p>抖音号 75433793610，视频与宣传片</p></a>
-    </div>
-  </section>
-
-  <section class="sec" id="log">
-    <div class="sec-t">更新日志</div>
-    <div class="log">
-      <h3>MechGlass <b>1.7 正式版</b></h3>
-      <ul>
-        <li>新皮肤上架、版本更新横幅推送，不用常驻不用轮询</li>
-        <li>社区帖子浏览量、自己点赞收藏、推荐排序优化</li>
-        <li>商家主页商品按账号正确显示</li>
-        <li>首页翻卡、安装其他版本游戏魔盒入口恢复，电量显示冻结修复</li>
-        <li>插件商店更新：高级连点器、准心助手等新版上架</li>
-      </ul>
-    </div>
-  </section>
-
-  <footer class="foot">MECH STUDIO<br>该有的，都有。</footer>
+<header class="hero">
+ <div class="vert l">さくらの季節に、ようこそ</div><div class="vert r">メカグラス・公式ホーム</div>
+ <div class="hero-copy">
+  <span class="hero-tag">✿ MECH STUDIO · 个人主页</span>
+  <div class="hero-deco" aria-hidden="true"><span class="spark sp1">キラッ</span><div class="ring"><img src="anime-pink.jpg" alt=""></div><span class="vert-jp">さくら色の毎日</span><span class="new-badge">1.7 NEW!</span><span class="spark sp2">ドキッ</span><span class="mini-bubble">よろしくね♡</span></div>
+  <h1><span class="b">MECH</span><br><span class="p">GLASS</span></h1>
+  <div class="jp">メ カ グ ラ ス ・ さ く ら</div>
+  <p class="hero-sub">这里是 <b>MECH</b> 的个人主页。主打作品 <b>MechGlass</b>——游戏魔盒皮肤商店、社区与插件平台，正式版 <b>1.7</b> 已发布。作品、动态和联系方式都在这一页。</p>
+  <div class="cta"><a class="btn btn-main" href="https://qun.qq.com/universal-share/share?ac=1&authKey=Er9W%2BFKuOwYBYXjw8DCEotb1C0HdX9yZP1xAJ8IwWH29c75mqq6TbIJyw3C%2F3SKY&busi_data=eyJncm91cENvZGUiOiI4MTU4MzUzNTYiLCJ0b2tlbiI6IlFHNEVQOFJxUVZ6MXNYd0xUQU9ycjBPVUg1K3NEOVVZTnoxdWtyYU50M3BaU2FFMitjdlJaeFM5aGliOUZJRVEiLCJ1aW4iOiIyMDU1ODE4OTAzIn0%3D&data=Dxzc8QRT-UZ6sFPgMJrF7FBKasEwEEjooMf_a29xTWp-Kopxi9uLLSCy0V9a74lR0ZLQBAhVVYvcLXYZM_uLrQ&svctype=4&tempid=h5_group_info">加群下载 1.7 ↗</a><a class="btn btn-ghost" href="#works">看看作品 ♡</a></div>
+  <div class="meta-row">
+   <div class="meta"><b>1.7</b><span>当前正式版</span></div>
+   <div class="meta"><b>0802 / 0902</b><span>支持游戏魔盒</span></div>
+   <div class="meta"><b>商店 · 社区 · 插件</b><span>三大板块</span></div>
+   <div class="meta deco-card"><b>小Q AI 助手</b><span>侧边栏随时喊</span></div>
+  </div>
+ </div>
+ <div class="hero-art">
+  <div class="bubble b-hero">わぁ〜！1.7 出たよ！<small>MECHGLASS 1.7</small></div><span class="sfx kirari">キラキラ</span><span class="sfx waku">ワクワク</span>
+  <span class="sticker s1">✿ 正式版 1.7</span><span class="sticker s2">该有的，都有 ♡</span>
+  <figure class="frame"><span class="tape"></span><img src="anime-hero.jpg" alt="动漫少女主视觉"><figcaption>MECHGLASS ✿ SAKURA</figcaption></figure>
+ </div>
+</header>
 </main>
-</body>
-</html>
+
+<div class="marquee"><div class="mq-track" id="mq"></div></div>
+
+<main class="wrap">
+<section id="about" class="reveal">
+ <div class="sec-head"><span class="sec-no">01</span><h2>关于我</h2><span class="sec-jp">わたしについて</span></div>
+ <p class="sec-desc">做 MechGlass 的人。这一栏先把版式留好，介绍慢慢补。</p>
+ <div class="about">
+  <div class="card about-card"><img src="logo.png" alt="MECH STUDIO"><h3>MECH STUDIO</h3><p>游戏魔盒 · 皮肤 · 社区 · 插件</p></div>
+  <div class="card about-txt">
+   <p>我是 <b>MECH</b>，MechGlass 的作者。MechGlass 把游戏魔盒的<b>皮肤商店、社区、插件商店</b>做成一个完整的平台：商家上架皮肤、用户兑换下载、社区发帖组队、插件扩展玩法。</p>
+   <div class="todo"><b>待填：</b>个人介绍还没写。之后想加的经历、照片、座右铭、正在做的事，都填到这里——版式已经留好。</div>
+   <div class="tags"><span class="tag">Android 开发</span><span class="tag">LSPosed 模块</span><span class="tag">UI 设计</span><span class="tag">后端服务</span><span class="tag">插件生态</span><span class="tag todo-tag">+ 技能待填</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="works" class="reveal"><span class="sfx pika">ピカッ！</span>
+ <div class="sec-head"><span class="sec-no">02</span><h2>作品</h2><span class="sec-jp">さくひん</span></div>
+ <p class="sec-desc">已经发布的，和以后要发布的，都放这里。</p>
+ <div class="works">
+  <a class="card work" href="https://qun.qq.com/universal-share/share?ac=1&authKey=Er9W%2BFKuOwYBYXjw8DCEotb1C0HdX9yZP1xAJ8IwWH29c75mqq6TbIJyw3C%2F3SKY&busi_data=eyJncm91cENvZGUiOiI4MTU4MzUzNTYiLCJ0b2tlbiI6IlFHNEVQOFJxUVZ6MXNYd0xUQU9ycjBPVUg1K3NEOVVZTnoxdWtyYU50M3BaU2FFMitjdlJaeFM5aGliOUZJRVEiLCJ1aW4iOiIyMDU1ODE4OTAzIn0%3D&data=Dxzc8QRT-UZ6sFPgMJrF7FBKasEwEEjooMf_a29xTWp-Kopxi9uLLSCy0V9a74lR0ZLQBAhVVYvcLXYZM_uLrQ&svctype=4&tempid=h5_group_info">
+   <div class="cover"><span class="badge">正式版 1.7 ✿</span><img src="cover-mechglass.jpg" alt="MechGlass"></div>
+   <div class="work-body"><h3>MechGlass</h3>
+   <p>游戏魔盒皮肤商店 + 社区 + 插件平台。全解锁、Monster+、超分插帧、皮肤兑换、社区组队、横幅推送，该有的都有。</p>
+   <div class="chips"><span class="chip">皮肤商店</span><span class="chip">社区</span><span class="chip">插件商店</span><span class="chip">小Q AI 助手</span></div></div>
+  </a>
+  <div class="work-side">
+   <a class="card work" href="#posts">
+    <div class="cover tall"><img src="anime-pink.jpg" alt="皮肤与插件"></div>
+    <div class="work-body"><h3>皮肤与插件</h3><p>商家皮肤上架、锁帧 / 连点器 / 准心助手 / 倾斜卡片等插件。</p>
+    <div class="chips"><span class="chip">皮肤</span><span class="chip">插件</span></div></div>
+   </a>
+   <div class="placeholder"><div><div class="plus">+</div><h3>下一个作品</h3><p>待填：新项目发布后，封面和介绍填到这里。</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="posts" class="reveal">
+ <div class="sec-head"><span class="sec-no">03</span><h2>动态</h2><span class="sec-jp">にっき</span></div>
+ <p class="sec-desc">版本更新和随手记录，像博客一样一条条往下排。</p>
+ <div class="posts">
+  <a class="card post" href="#log"><time>2027-01-01</time><div><h3>MechGlass 1.7 正式版发布</h3><p>横幅推送、社区浏览量、商家主页商品修复，更新日志在下面。</p></div><span class="arr">↗</span></a>
+  <a class="card post" href="https://www.coolapk.com/u/41065980"><time>酷安</time><div><h3>酷安主页动态</h3><p>发布与日常动态发在酷安，点开看最新。</p></div><span class="arr">↗</span></a>
+  <a class="card post" href="https://v.douyin.com/ULBQCpCdblc/"><time>抖音</time><div><h3>抖音视频</h3><p>宣传片与视频内容，抖音号 75433793610。</p></div><span class="arr">↗</span></a>
+  <div class="card post dim"><time>待填</time><div><h3>下一篇动态</h3><p>待填：以后写文章、发记录，就按这个版式往下加。</p></div><span class="arr">·</span></div>
+ </div>
+ <div class="card log" id="log"><h3>MechGlass <b>1.7 正式版</b> 更新日志 ✿</h3><ul>
+  <li>新皮肤上架、版本更新横幅推送，不用常驻不用轮询</li>
+  <li>社区帖子浏览量、自己点赞收藏、推荐排序优化</li>
+  <li>商家主页商品按账号正确显示</li>
+  <li>首页翻卡、安装其他版本游戏魔盒入口恢复，电量显示冻结修复</li>
+  <li>插件商店更新：高级连点器、准心助手等新版上架</li>
+ </ul></div>
+</section>
+
+<section id="contact" class="contact reveal">
+ <div class="sec-head" style="justify-content:center"><span class="sec-no">04</span><span class="sec-jp">れんらく</span></div>
+ <div class="bubble b-contact">いっしょに遊ぼう！<small>LET'S PLAY TOGETHER</small></div><div class="big">来<span>找我</span>玩 ♡</div>
+ <p>下载、答疑、新皮肤和版本更新都在 QQ 群；日常动态看酷安，视频看抖音。</p>
+ <div class="socials">
+  <a class="card social" href="https://qun.qq.com/universal-share/share?ac=1&authKey=Er9W%2BFKuOwYBYXjw8DCEotb1C0HdX9yZP1xAJ8IwWH29c75mqq6TbIJyw3C%2F3SKY&busi_data=eyJncm91cENvZGUiOiI4MTU4MzUzNTYiLCJ0b2tlbiI6IlFHNEVQOFJxUVZ6MXNYd0xUQU9ycjBPVUg1K3NEOVVZTnoxdWtyYU50M3BaU2FFMitjdlJaeFM5aGliOUZJRVEiLCJ1aW4iOiIyMDU1ODE4OTAzIn0%3D&data=Dxzc8QRT-UZ6sFPgMJrF7FBKasEwEEjooMf_a29xTWp-Kopxi9uLLSCy0V9a74lR0ZLQBAhVVYvcLXYZM_uLrQ&svctype=4&tempid=h5_group_info"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.7-3 2.8-4.5 5.5-4.5S13.8 16 14.5 19M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 14.7c1.5.6 2.4 1.9 2.8 4.3"/></svg><div><b>QQ 群</b><span>加群下载 1.7 · 群号 815835356</span></div></a>
+  <a class="card social" href="https://www.coolapk.com/u/41065980"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 17.8h3"/></svg><div><b>酷安主页</b><span>作者动态与发布</span></div></a>
+  <a class="card social" href="https://v.douyin.com/ULBQCpCdblc/"><svg viewBox="0 0 24 24"><path d="M9 18.5a3.5 3.5 0 1 1-3.5-3.5c.4 0 .8.07 1.1.2M9 18.5V5l10-2v11.5a3.5 3.5 0 1 1-3.5-3.5c.4 0 .8.07 1.1.2"/></svg><div><b>抖音主页</b><span>抖音号 75433793610</span></div></a>
+ </div>
+</section>
+<footer><span>© 2027 MECH STUDIO ✿</span><span>该有的，都有。</span></footer>
+</main>
+<script>
+for(var i=0;i<16;i++){var p=document.createElement("div");p.className="petal";var s=9+Math.random()*13;p.style.cssText="left:"+(Math.random()*100)+"vw;width:"+s+"px;height:"+s+"px;animation-duration:"+(9+Math.random()*9)+"s;animation-delay:-"+(Math.random()*14)+"s";document.body.appendChild(p)}
+var words=["MECHGLASS","皮肤商店","社区","插件商店","全解锁","MONSTER+","超分插帧","小Q AI 助手","横幅推送"];
+var seq=words.map(function(w){return w+"　✿　"}).join("");
+document.getElementById("mq").innerHTML="<span>"+seq+"</span><span>"+seq+"</span>";
+function checkReveal(){document.querySelectorAll(".reveal:not(.in)").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight*.94&&r.bottom>0)el.classList.add("in")})}
+addEventListener("scroll",checkReveal);addEventListener("resize",checkReveal);checkReveal();setTimeout(checkReveal,300);
+</script></body></html>
